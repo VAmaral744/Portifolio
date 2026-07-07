@@ -1,0 +1,38 @@
+<footer class="footer">
+  <div class="container footer-container">
+    <!-- Top Footer row -->
+    <div class="footer-top">
+      <a href="#home" class="footer-logo">
+        SYS.LOG // <span>{{ portfolioData.name }}</span>
+      </a>
+      
+      <!-- Nav Links -->
+      <ul class="footer-nav">
+        <li><a href="#home">[01] INÍCIO</a></li>
+        <li><a href="#projects">[02] PROJETOS</a></li>
+        <li><a href="#experience">[03] CURRÍCULO</a></li>
+      </ul>
+
+      <!-- Socials -->
+      <div class="footer-socials">
+        @for (social of portfolioData.socialLinks; track social.label) {
+          <a [href]="social.url" target="_blank" [attr.aria-label]="social.label" class="footer-social-icon">
+            <i [class]="social.icon"></i>
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+      <p class="copyright">
+        &copy; {{ currentYear }} {{ portfolioData.name }}. SECURE_GRID // ALL_RIGHTS_RESERVED.
+      </p>
+      <p class="credits">
+        BUILT_WITH <i class="bi bi-cpu-fill text-danger"></i> USING <span>Angular 19</span> &amp; <span>Vanilla CSS</span>.
+      </p>
+    </div>
+  </div>
+</footer>

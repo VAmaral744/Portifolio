@@ -1,0 +1,318 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-darker);
+  padding-top: 80px;
+}
+
+/* Particle Canvas */
+.particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: all;
+}
+
+/* HUD Frame Elements */
+.hud-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  border: 1px solid rgba(0, 242, 254, 0.05);
+}
+
+.hud-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--secondary-color);
+  border-style: solid;
+}
+
+.hud-corner.top-left {
+  top: 90px;
+  left: 20px;
+  border-width: 2px 0 0 2px;
+  filter: drop-shadow(0 0 4px var(--secondary-glow));
+}
+
+.hud-corner.top-right {
+  top: 90px;
+  right: 20px;
+  border-width: 2px 2px 0 0;
+  filter: drop-shadow(0 0 4px var(--secondary-glow));
+}
+
+.hud-corner.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-width: 0 0 2px 2px;
+  filter: drop-shadow(0 0 4px var(--secondary-glow));
+}
+
+.hud-corner.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-width: 0 2px 2px 0;
+  filter: drop-shadow(0 0 4px var(--secondary-glow));
+}
+
+/* HUD Status Bar */
+.hud-status-bar {
+  position: absolute;
+  top: 92px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.hud-tag {
+  letter-spacing: 2px;
+  background: rgba(0, 242, 254, 0.03);
+  padding: 2px 8px;
+  border: 1px solid rgba(0, 242, 254, 0.08);
+}
+
+.blink {
+  animation: blinkAnim 1.5s infinite;
+}
+
+@keyframes blinkAnim {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Content Layout */
+.hero-container {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-content {
+  pointer-events: auto;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Avatar Styling */
+.avatar-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--secondary-color);
+  box-shadow: 0 0 15px var(--secondary-glow);
+  position: relative;
+  z-index: 3;
+}
+
+.avatar-hud-ring {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  border: 1px dashed var(--primary-color);
+  z-index: 2;
+  animation: rotateRing 20s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes rotateRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.avatar-glow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  z-index: 1;
+  opacity: 0.8;
+  filter: blur(8px);
+  animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.97); opacity: 0.4; }
+  100% { transform: scale(1.03); opacity: 0.8; }
+}
+
+/* Typography styles */
+.hud-header-prefix {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 5px var(--accent-glow);
+}
+
+.hero-name {
+  font-size: 3.8rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+@media (max-width: 768px) {
+  .hero-name {
+    font-size: 2.3rem;
+  }
+}
+
+/* Roles Text Swapper */
+.role-container {
+  height: 36px;
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.role-text {
+  position: absolute;
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  white-space: nowrap;
+}
+
+.role-text.active {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--accent-color);
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+@media (max-width: 768px) {
+  .role-text {
+    font-size: 1.1rem;
+  }
+}
+
+/* Bio */
+.hero-bio {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  max-width: 550px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .hero-bio {
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
+}
+
+/* Actions Buttons */
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* Social icons styling */
+.hero-socials {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.social-icon:hover {
+  color: var(--primary-color);
+  background: rgba(255, 0, 85, 0.05);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.social-icon:hover .tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Tooltip on Social Icons */
+.tooltip {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  background: var(--bg-darker);
+  border: 1px solid var(--secondary-color);
+  color: var(--secondary-color);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}

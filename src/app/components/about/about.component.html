@@ -1,0 +1,76 @@
+<section id="about" class="about-section section-padding">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="section-header fade-in-el">
+      <span class="subtitle">Descubra mais</span>
+      <h2 class="title">Sobre Mim</h2>
+      <div class="underline"></div>
+    </div>
+
+    <!-- Main About Grid -->
+    <div class="about-grid grid-2">
+      <!-- Bio / Profile Info -->
+      <div class="about-info glass-card fade-in-el">
+        <h3 class="info-title">Quem eu sou</h3>
+        <p class="info-description">{{ portfolioData.aboutText }}</p>
+        
+        <div class="personal-details">
+          <div class="detail-item">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+            <div>
+              <span class="detail-label">Localização</span>
+              <span class="detail-val">{{ portfolioData.location }}</span>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="bi bi-envelope-fill text-primary"></i>
+            <div>
+              <span class="detail-label">E-mail</span>
+              <span class="detail-val">{{ portfolioData.email }}</span>
+            </div>
+          </div>
+          <div class="detail-item">
+            <i class="bi bi-telephone-fill text-primary"></i>
+            <div>
+              <span class="detail-label">Telefone / WhatsApp</span>
+              <span class="detail-val">{{ portfolioData.phone }}</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#experience" class="btn-primary resume-btn">
+          <i class="bi bi-file-earmark-person-fill"></i> Ver Meu Currículo
+        </a>
+      </div>
+
+      <!-- Skills Column -->
+      <div class="about-skills">
+        @for (category of portfolioData.skillCategories; track category.title) {
+          <div class="skill-category-card glass-card fade-in-el">
+            <h3 class="skills-title text-gradient">{{ category.title }}</h3>
+            
+            <div class="skills-list">
+              @for (skill of category.skills; track skill.name) {
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span class="skill-name">
+                      @if (skill.icon) {
+                        <i [class]="skill.icon"></i>
+                      }
+                      {{ skill.name }}
+                    </span>
+                    <span class="skill-percentage">{{ skill.level }}%</span>
+                  </div>
+                  <!-- Progress Bar -->
+                  <div class="progress-bar-track">
+                    <div class="progress-bar-fill" [style.width.%]="skill.level"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+<section id="contact" class="contact-section section-padding">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="section-header fade-in-el">
+      <span class="subtitle">Entre em contato</span>
+      <h2 class="title">Vamos Conversar?</h2>
+      <div class="underline"></div>
+    </div>
+
+    <!-- Contact Grid -->
+    <div class="contact-grid grid-2">
+      <!-- Contact Cards -->
+      <div class="contact-info fade-in-el">
+        <h3 class="info-title">Informações de Contato</h3>
+        <p class="info-description">
+          Tem algum projeto em mente, precisa de um freelancer ou quer bater um papo sobre tecnologia? Sinta-se à vontade para me enviar uma mensagem. Responderei o mais rápido possível!
+        </p>
+
+        <div class="contact-cards-list">
+          <!-- WhatsApp Card -->
+          <a [href]="portfolioData.socialLinks[2].url" target="_blank" class="contact-item-card glass-card">
+            <i class="bi bi-whatsapp text-success"></i>
+            <div>
+              <h4 class="card-title">WhatsApp</h4>
+              <p class="card-val">{{ portfolioData.phone }}</p>
+              <span class="card-action">Enviar mensagem <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <!-- Email Card -->
+          <a [href]="portfolioData.socialLinks[3].url" class="contact-item-card glass-card">
+            <i class="bi bi-envelope-fill text-danger"></i>
+            <div>
+              <h4 class="card-title">E-mail</h4>
+              <p class="card-val">{{ portfolioData.email }}</p>
+              <span class="card-action">Escrever e-mail <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <!-- Location Card -->
+          <div class="contact-item-card glass-card no-link">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+            <div>
+              <h4 class="card-title">Localização</h4>
+              <p class="card-val">{{ portfolioData.location }}</p>
+              <span class="card-sub">Atendimento remoto ou presencial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-container glass-card fade-in-el">
+        <h3 class="info-title">Enviar Mensagem</h3>
+
+        <form (ngSubmit)="onSubmit()" #myForm="ngForm" class="contact-form">
+          <!-- Name Input -->
+          <div class="form-group">
+            <label for="name" class="form-label">Nome Completo</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              [(ngModel)]="contactForm.name" 
+              required 
+              class="form-input" 
+              placeholder="Ex: Diogo Correia"
+              [disabled]="isSubmitting"
+            >
+          </div>
+
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="email" class="form-label">E-mail de Contato</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              [(ngModel)]="contactForm.email" 
+              required 
+              class="form-input" 
+              placeholder="Ex: diogo@exemplo.com"
+              [disabled]="isSubmitting"
+            >
+          </div>
+
+          <!-- Subject Input -->
+          <div class="form-group">
+            <label for="subject" class="form-label">Assunto</label>
+            <input 
+              type="text" 
+              id="subject" 
+              name="subject" 
+              [(ngModel)]="contactForm.subject" 
+              class="form-input" 
+              placeholder="Ex: Orçamento de Projeto"
+              [disabled]="isSubmitting"
+            >
+          </div>
+
+          <!-- Message Input -->
+          <div class="form-group">
+            <label for="message" class="form-label">Mensagem</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              [(ngModel)]="contactForm.message" 
+              required 
+              rows="4" 
+              class="form-input textarea" 
+              placeholder="Escreva sua mensagem aqui..."
+              [disabled]="isSubmitting"
+            ></textarea>
+          </div>
+
+          <!-- Alerts -->
+          @if (submitSuccess) {
+            <div class="alert alert-success">
+              <i class="bi bi-check-circle-fill"></i> Mensagem enviada com sucesso! Obrigado pelo contato.
+            </div>
+          }
+          @if (submitError) {
+            <div class="alert alert-danger">
+              <i class="bi bi-exclamation-triangle-fill"></i> Por favor, preencha todos os campos obrigatórios.
+            </div>
+          }
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-primary form-submit-btn" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span class="spinner"></span> Enviando...
+            } @else {
+              <i class="bi bi-send-fill"></i> Enviar Mensagem
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

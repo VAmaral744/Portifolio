@@ -1,0 +1,45 @@
+<section id="experience" class="experience-section section-padding">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="section-header fade-in-el">
+      <span class="subtitle">DIAGNOSTIC: RESUME_FILE</span>
+      <h2 class="title">HISTORICO_PROFISSIONAL</h2>
+      <div class="underline"></div>
+    </div>
+
+    <!-- Timeline Container -->
+    <div class="timeline-container">
+      <!-- Vertical Center Line -->
+      <div class="timeline-line"></div>
+
+      <!-- Timeline Items -->
+      <div class="timeline-items">
+        @for (item of portfolioData.timeline; track item.title; let idx = $index) {
+          <div class="timeline-item fade-in-el" [ngClass]="{ 'even': idx % 2 === 0, 'odd': idx % 2 !== 0 }">
+            <!-- Node Icon -->
+            <div class="timeline-node" [ngClass]="item.type">
+              @if (item.type === 'education') {
+                <i class="bi bi-cpu-fill"></i>
+              } @else if (item.type === 'freelance') {
+                <i class="bi bi-terminal-fill"></i>
+              } @else {
+                <i class="bi bi-briefcase-fill"></i>
+              }
+            </div>
+
+            <!-- Content Card -->
+            <div class="timeline-content cyber-card">
+              <!-- System Log Code -->
+              <div class="timeline-log-code">SYSTEM_ENTRY: {{ item.type | uppercase }}_0{{ idx + 1 }}</div>
+              
+              <span class="timeline-period">[ {{ item.period }} ]</span>
+              <h3 class="timeline-title">{{ item.title }}</h3>
+              <h4 class="timeline-subtitle text-gradient-cyber">{{ item.companyOrInstitution }}</h4>
+              <p class="timeline-desc">&gt;&gt; {{ item.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

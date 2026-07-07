@@ -1,1 +1,316 @@
-/* You can add global styles to this file, and also import other style files */
+/* Import Google Fonts (Orbitron & Share Tech Mono) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  /* Colors */
+  --bg-color: #030303;
+  --bg-darker: #000000;
+  --card-bg: rgba(8, 8, 12, 0.7);
+  --card-border: rgba(0, 242, 254, 0.15);
+  
+  --primary-color: #ff0055; /* Laser Magenta */
+  --primary-glow: rgba(255, 0, 85, 0.35);
+  --secondary-color: #00f2fe; /* Cyber Cyan */
+  --secondary-glow: rgba(0, 242, 254, 0.35);
+  --accent-color: #00ff66; /* Robocop Green */
+  --accent-glow: rgba(0, 255, 102, 0.3);
+  --warning-color: #ffaa00; /* Amber Warning */
+  
+  --text-primary: #f0f3f8;
+  --text-secondary: #8b9bb4;
+  --text-muted: #4e5d78;
+  
+  /* Fonts */
+  --font-title: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Share Tech Mono', monospace;
+  
+  /* Layout */
+  --transition-speed: 0.25s;
+  --border-radius: 4px; /* Harder corners for military/industrial Robocop vibe */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Subtle scanlines overlay */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.15) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: #11141a;
+  border: 1px solid var(--secondary-color);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Cyber Gradients & Text Glow */
+.text-gradient {
+  background: linear-gradient(90deg, var(--text-primary) 0%, var(--secondary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+}
+
+.text-gradient-cyber {
+  background: linear-gradient(90deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 10px rgba(255, 0, 85, 0.15);
+}
+
+.glow-magenta {
+  text-shadow: 0 0 8px var(--primary-glow);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 8px var(--secondary-glow);
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-padding {
+  padding: 120px 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 70px 0;
+  }
+}
+
+/* Cyber Card with HUD brackets */
+.cyber-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  position: relative;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Top-left corner bracket */
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--secondary-color);
+  border-left: 2px solid var(--secondary-color);
+  pointer-events: none;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Bottom-right corner bracket */
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--secondary-color);
+  border-right: 2px solid var(--secondary-color);
+  pointer-events: none;
+  transition: all var(--transition-speed) ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(255, 0, 85, 0.3);
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.1);
+  transform: translateY(-2px);
+}
+
+.cyber-card:hover::before {
+  border-top-color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+}
+
+.cyber-card:hover::after {
+  border-bottom-color: var(--primary-color);
+  border-right-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+}
+
+/* Interactive Cyber Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--primary-color);
+  padding: 12px 28px;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--primary-color);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 0 8px var(--primary-glow);
+  text-transform: uppercase;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 0; height: 100%;
+  background: var(--primary-color);
+  z-index: -1;
+  transition: width var(--transition-speed) ease;
+}
+
+.btn-primary:hover {
+  color: var(--bg-color);
+  box-shadow: 0 0 20px var(--primary-color);
+}
+
+.btn-primary:hover::before {
+  width: 100%;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--secondary-color);
+  padding: 12px 28px;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--secondary-color);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 0 8px var(--secondary-glow);
+  text-transform: uppercase;
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 0; height: 100%;
+  background: var(--secondary-color);
+  z-index: -1;
+  transition: width var(--transition-speed) ease;
+}
+
+.btn-secondary:hover {
+  color: var(--bg-color);
+  box-shadow: 0 0 20px var(--secondary-color);
+}
+
+.btn-secondary:hover::before {
+  width: 100%;
+}
+
+.neon-tag {
+  background: rgba(0, 242, 254, 0.05);
+  color: var(--secondary-color);
+  font-size: 0.8rem;
+  font-weight: normal;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  transition: all var(--transition-speed) ease;
+}
+
+.neon-tag:hover {
+  background: rgba(0, 242, 254, 0.15);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 8px var(--secondary-glow);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-el {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Grid helper */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}

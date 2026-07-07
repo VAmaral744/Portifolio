@@ -1,0 +1,40 @@
+<nav class="navbar" [ngClass]="{ 'scrolled': isScrolled, 'mobile-open': isMobileMenuOpen }">
+  <div class="navbar-container">
+    <!-- Logo/Name -->
+    <a href="#home" class="navbar-logo" (click)="closeMobileMenu()">
+      SYS.LOG // <span class="logo-name">{{ portfolioData.name }}</span>
+    </a>
+
+    <!-- Hamburger Menu Toggle (Mobile) -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Toggle Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <ul class="nav-links" [ngClass]="{ 'active': isMobileMenuOpen }">
+      <li class="nav-item">
+        <a href="#home" class="nav-link" (click)="closeMobileMenu()">[01] INÍCIO</a>
+      </li>
+      <li class="nav-item">
+        <a href="#projects" class="nav-link" (click)="closeMobileMenu()">[02] PROJETOS</a>
+      </li>
+      <li class="nav-item">
+        <a href="#experience" class="nav-link" (click)="closeMobileMenu()">[03] CURRÍCULO</a>
+      </li>
+      <li class="nav-item mobile-only">
+        <a [href]="portfolioData.socialLinks[2].url" target="_blank" class="nav-cta" (click)="closeMobileMenu()">
+          CONNECT_SYS
+        </a>
+      </li>
+    </ul>
+
+    <!-- CTA Button (Desktop) -->
+    <div class="nav-actions desktop-only">
+      <a [href]="portfolioData.socialLinks[2].url" target="_blank" class="nav-cta">
+        <i class="bi bi-terminal-fill"></i> CONNECT_SYS
+      </a>
+    </div>
+  </div>
+</nav>

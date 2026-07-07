@@ -1,0 +1,68 @@
+<section id="home" class="hero-section">
+  <!-- HUD Framing Details -->
+  <div class="hud-frame">
+    <div class="hud-corner top-left"></div>
+    <div class="hud-corner top-right"></div>
+    <div class="hud-corner bottom-left"></div>
+    <div class="hud-corner bottom-right"></div>
+    
+    <div class="hud-status-bar">
+      <span class="hud-tag glow-cyan"><span class="blink">[•]</span> SYS.ACTIVE</span>
+      <span class="hud-tag glow-magenta">SECURE_LINK // ON</span>
+      <span class="hud-tag desktop-only text-muted">LOC_ID: {{ portfolioData.location }}</span>
+    </div>
+  </div>
+
+  <!-- Highlights Interactive Particles Canvas -->
+  <canvas #particleCanvas class="particle-canvas"></canvas>
+
+  <!-- Hero Content -->
+  <div class="container hero-container fade-in-el">
+    <div class="hero-content">
+      <!-- Profile Avatar with Cyberpunk Border -->
+      <div class="avatar-wrapper">
+        <img [src]="portfolioData.profileImage" alt="Foto de perfil" class="profile-avatar">
+        <div class="avatar-hud-ring"></div>
+        <div class="avatar-glow"></div>
+      </div>
+
+      <!-- System Diagnostic Header -->
+      <div class="hud-header-prefix">OPERATOR_IDENTIFICATION:</div>
+
+      <!-- Main Name -->
+      <h1 class="hero-name text-gradient-cyber glow-magenta">{{ portfolioData.name }}</h1>
+
+      <!-- Dynamic Role Text -->
+      <div class="role-container">
+        @for (role of portfolioData.roles; track $index) {
+          <span class="role-text" [ngClass]="{ 'active': $index === activeRoleIndex }">
+            &gt; {{ role }}
+          </span>
+        }
+      </div>
+
+      <!-- Quick Bio -->
+      <p class="hero-bio">{{ portfolioData.bio }}</p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          <i class="bi bi-cpu"></i> EXEC_PROJ_LIST
+        </a>
+        <a [href]="portfolioData.socialLinks[2].url" target="_blank" class="btn-secondary">
+          <i class="bi bi-send-fill"></i> INIT_COMMS_SYS
+        </a>
+      </div>
+
+      <!-- Social Icon Links -->
+      <div class="hero-socials">
+        @for (social of portfolioData.socialLinks; track social.label) {
+          <a [href]="social.url" target="_blank" [attr.aria-label]="social.label" class="social-icon">
+            <i [class]="social.icon"></i>
+            <span class="tooltip">{{ social.label }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
